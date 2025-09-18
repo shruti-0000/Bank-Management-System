@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BANK — Customer Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="bank-name">BANK</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="customer_register.html" class="nav-link active">Register</a>
+      <a href="customer_login.html" class="nav-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:900px;">
+    <section class="card">
+      <h2>Customer Registration</h2>
+      <form onsubmit="showMessage('custSuccess'); return false;" class="form-grid">
+        <label>Customer SSN ID</label>
+        <input type="text">
+
+        <label>Customer Name</label>
+        <input type="text">
+
+        <label>Account Number</label>
+        <input type="text">
+
+        <label>IFSC Code</label>
+        <input type="text">
+
+        <label>Account Balance</label>
+        <input type="text">
+
+        <label>Aadhaar Card No.</label>
+        <input type="text">
+
+        <label>PAN Card No.</label>
+        <input type="text">
+
+        <label>Date of Birth</label>
+        <input type="text" placeholder="DD/MM/YYYY">
+
+        <label>Gender</label>
+        <input type="text">
+
+        <label>Marital Status</label>
+        <input type="text">
+
+        <label>Email</label>
+        <input type="text">
+
+        <label>Address</label>
+        <textarea></textarea>
+
+        <label>Contact Number</label>
+        <input type="text">
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <a href="index.html" class="btn btn-ghost">Back to Home</a>
+        </div>
+      </form>
+      <p id="custSuccess" class="success">Customer Registration Successful ✅</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© BANK — Demo UI</footer>
+  <script src="script.js"></script>
+</body>
+</html>

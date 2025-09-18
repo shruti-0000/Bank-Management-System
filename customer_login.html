@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BANK — Customer Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="bank-name">BANK</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="customer_register.html" class="nav-link">Register</a>
+      <a href="customer_login.html" class="nav-link active">Login</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:500px;">
+    <section class="card">
+      <h2>Customer Login</h2>
+      <form onsubmit="loginRedirect(); return false;" class="form-grid">
+        <label>Customer ID</label>
+        <input type="text">
+
+        <label>Password</label>
+        <input type="password">
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <a href="index.html" class="btn btn-ghost">Back to Home</a>
+        </div>
+      </form>
+      <p id="loginSuccess" class="success">Customer Login Successful! Redirecting...</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© BANK — Demo UI</footer>
+  <script src="script.js"></script>
+  <script>
+    function loginRedirect(){
+      showMessage('loginSuccess');
+      setTimeout(()=>{ window.location.href="index.html"; },2000);
+    }
+  </script>
+</body>
+</html>
