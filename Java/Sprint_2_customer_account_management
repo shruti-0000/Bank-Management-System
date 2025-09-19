@@ -1,0 +1,149 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class Customer {
+    private String ssn;
+    private String name;
+    private String email;
+    private String address;
+    private String contactNumber;
+    private String aadhaarNumber;
+    private String panNumber;
+    private String accountNumber;
+    private double initialDeposit;
+
+    // Constructor
+    public Customer(String ssn, String name, String email, String address,
+                    String contactNumber, String aadhaarNumber, String panNumber,
+                    String accountNumber, double initialDeposit) {
+        this.ssn = ssn;
+        this.name = name;
+        this.email = email;
+        this.address = address;
+        this.contactNumber = contactNumber;
+        this.aadhaarNumber = aadhaarNumber;
+        this.panNumber = panNumber;
+        this.accountNumber = accountNumber;
+        this.initialDeposit = initialDeposit;
+    }
+
+    @Override
+    public String toString() {
+        return "\nCustomer Details:" +
+                "\nSSN: " + ssn +
+                "\nName: " + name +
+                "\nEmail: " + email +
+                "\nAddress: " + address +
+                "\nContact Number: " + contactNumber +
+                "\nAadhaar Number: " + aadhaarNumber +
+                "\nPAN Number: " + panNumber +
+                "\nAccount Number: " + accountNumber +
+                "\nInitial Deposit: " + initialDeposit;
+    }
+}
+
+public class CustomerAccountManagement {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Customer> customerList = new ArrayList<>();
+
+        System.out.println("=== Customer Account Creation ===");
+
+        // SSN Validation (7 digits)
+        String ssn;
+        while (true) {
+            System.out.print("Enter Customer SSN No (7 digits): ");
+            ssn = sc.nextLine();
+            if (ssn.matches("\\d{7}")) break;
+            System.out.println("Invalid SSN. Please enter exactly 7 digits.");
+        }
+
+        // Name Validation (<= 50 chars, only letters & spaces)
+        String name;
+        while (true) {
+            System.out.print("Enter Customer Name (max 50 chars): ");
+            name = sc.nextLine();
+            if (name.length() <= 50 && name.matches("[A-Za-z ]+")) break;
+            System.out.println("Invalid Name. Only letters/spaces allowed, max 50 characters.");
+        }
+
+        // Email Validation (simple regex)
+        String email;
+        while (true) {
+            System.out.print("Enter Email: ");
+            email = sc.nextLine();
+            if (email.matches("^[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,6}$")) break;
+            System.out.println("Invalid Email format.");
+        }
+
+        // Address Validation (<= 100 chars)
+        String address;
+        while (true) {
+            System.out.print("Enter Address (max 100 chars): ");
+            address = sc.nextLine();
+            if (address.length() <= 100 && !address.isEmpty()) break;
+            System.out.println("Invalid Address. Must not be empty and max 100 characters.");
+        }
+
+        // Contact Number Validation (10 digits)
+        String contactNumber;
+        while (true) {
+            System.out.print("Enter Contact Number (10 digits): ");
+            contactNumber = sc.nextLine();
+            if (contactNumber.matches("\\d{10}")) break;
+            System.out.println("Invalid Contact Number. Must be 10 digits.");
+        }
+
+        // Aadhaar Number Validation (12 digits)
+        String aadhaarNumber;
+        while (true) {
+            System.out.print("Enter Aadhaar Number (12 digits): ");
+            aadhaarNumber = sc.nextLine();
+            if (aadhaarNumber.matches("\\d{12}")) break;
+            System.out.println("Invalid Aadhaar Number. Must be 12 digits.");
+        }
+
+        // PAN Validation (10 alphanumeric, uppercase)
+        String panNumber;
+        while (true) {
+            System.out.print("Enter PAN Number (10 chars, uppercase letters and digits): ");
+            panNumber = sc.nextLine();
+            if (panNumber.matches("[A-Z0-9]{10}")) break;
+            System.out.println("Invalid PAN. Must be 10 uppercase letters/digits.");
+        }
+
+        // Account Number Validation (<= 20 chars, alphanumeric)
+        String accountNumber;
+        while (true) {
+            System.out.print("Enter Account Number (max 20 chars): ");
+            accountNumber = sc.nextLine();
+            if (accountNumber.matches("[A-Za-z0-9]{1,20}")) break;
+            System.out.println("Invalid Account Number. Must be alphanumeric up to 20 characters.");
+        }
+
+        // Initial Deposit Validation (positive number)
+        double deposit;
+        while (true) {
+            System.out.print("Enter Initial Deposit Amount: ");
+            String input = sc.nextLine();
+            try {
+                deposit = Double.parseDouble(input);
+                if (deposit > 0) break;
+                else System.out.println("Deposit must be greater than 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid amount. Please enter digits only.");
+            }
+        }
+
+        // Create customer object and store in list
+        Customer customer = new Customer(ssn, name, email, address,
+                contactNumber, aadhaarNumber, panNumber, accountNumber, deposit);
+
+        customerList.add(customer);
+
+        // Acknowledgment
+        System.out.println("\nAccount is created successfully.");
+        System.out.println(customer);
+    }
+}
